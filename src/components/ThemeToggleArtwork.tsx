@@ -10,7 +10,7 @@ export default function ThemeToggleArtwork() {
       viewBox="0 0 170 70"
       fill="none"
       xmlns="http://www.w3.org/2000/svg"
-      className="block h-17.5 w-42.5 motion-reduce:[&_*]:duration-0"
+      className="block motion-reduce:[&_*]:duration-0"
     >
       <mask
         id="mask0"
