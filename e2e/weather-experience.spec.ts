@@ -59,6 +59,41 @@ test("keeps the complete forecast workspace inside a narrow viewport", async ({
   expect(controlsOverlap).toBe(false)
 })
 
+test("keeps enlarged forecast labels and values whole while reading a multiword city", async ({
+  page,
+}) => {
+  await page.setViewportSize(NARROW_VIEWPORT)
+  await page.emulateMedia({ reducedMotion: "reduce" })
+  await page.goto("/?city=San%20Francisco")
+  const heading = page.getByRole("heading", { name: LIVE_WEATHER_TEST_CITY })
+  const toggle = getThemeToggle(page)
+  await expect(heading).toBeVisible()
+  await expect(toggle).toBeVisible()
+  await page.evaluate(() => {
+    document.documentElement.style.fontSize = "200%"
+  })
+
+  const temperatures = page.getByLabel("Temperature", { exact: true })
+  await temperatures.evaluate((element) =>
+    element.scrollIntoView({ block: "center", behavior: "instant" }),
+  )
+  const lineCounts = await temperatures.locator("dt, dd").evaluateAll((nodes) =>
+    nodes.map((node) => {
+      const range = document.createRange()
+      range.selectNodeContents(node)
+      return new Set(
+        Array.from(range.getClientRects())
+          .filter((rect) => rect.width > 0)
+          .map((rect) => rect.top),
+      ).size
+    }),
+  )
+  expect(lineCounts).toEqual([1, 1, 1, 1])
+  await expect(toggle).not.toBeInViewport()
+  await toggle.focus()
+  await expect(toggle).toBeInViewport({ ratio: 1 })
+})
+
 test("renders the weather workspace as a translucent backdrop surface", async ({
   page,
 }) => {
