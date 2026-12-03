@@ -100,17 +100,27 @@ test.describe("short-phone search recovery", () => {
     const scrollTop = await scroller.evaluate((element) => element.scrollTop)
     for (const control of [field, search, location]) {
       await expect(control).toBeInViewport({ ratio: 1 })
-      const targetIsAvailable = await control.evaluate((element) => {
+      const missedTarget = await control.evaluate((element) => {
         const bounds = element.getBoundingClientRect()
-        const rightHandPoint = bounds.right - bounds.height / 2
-        return element.contains(
-          document.elementFromPoint(
-            rightHandPoint,
-            bounds.top + bounds.height / 2,
-          ),
-        )
+        const x = bounds.right - bounds.height / 2
+        const y = bounds.top + bounds.height / 2
+        const hit = document.elementFromPoint(x, y)
+        if (element.contains(hit)) return null
+
+        return {
+          control: element.getAttribute("data-testid"),
+          bounds: bounds.toJSON(),
+          point: { x, y },
+          hit: hit && {
+            tag: hit.localName,
+            id: hit.id,
+            owner: hit.closest("[data-testid]")?.getAttribute("data-testid"),
+            bounds: hit.getBoundingClientRect().toJSON(),
+            position: getComputedStyle(hit).position,
+          },
+        }
       })
-      expect(targetIsAvailable).toBe(true)
+      expect(missedTarget).toBeNull()
     }
     await field.tap()
     await field.fill(LIVE_WEATHER_TEST_CITY)
