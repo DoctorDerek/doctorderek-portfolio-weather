@@ -20,12 +20,12 @@ export default function App({
 }) {
   return (
     <>
-      <ToggleDarkMode />
       <div className="grid h-dvh grid-rows-[minmax(0,1fr)_auto] lg:contents">
         <div
           data-search-viewport=""
-          className="min-h-0 overflow-y-auto lg:contents"
+          className="relative min-h-0 overflow-y-auto lg:contents"
         >
+          <ToggleDarkMode />
           <WeatherSearch
             initialCity={initialCity}
             weatherResult={weatherResult}
