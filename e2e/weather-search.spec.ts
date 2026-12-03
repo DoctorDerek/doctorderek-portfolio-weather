@@ -119,6 +119,65 @@ test.describe("short-phone search recovery", () => {
       scrollTop,
     )
   })
+
+  test("keeps enlarged recovery controls usable while a distinct location denial is announced", async ({
+    page,
+  }) => {
+    await page.emulateMedia({ reducedMotion: "reduce" })
+    await page.clock.install()
+    await page.addInitScript(() => {
+      navigator.geolocation.getCurrentPosition = (_success, onError) => {
+        onError?.({
+          code: 1,
+          message: "Permission denied",
+          PERMISSION_DENIED: 1,
+          POSITION_UNAVAILABLE: 2,
+          TIMEOUT: 3,
+        })
+      }
+    })
+    await page.goto(`/?city=${INVALID_LIVE_WEATHER_TEST_CITY}`)
+    const panel = page.getByTestId("weather-workspace")
+    const notices = page.locator("[data-weather-notices]")
+    await expect(notices.getByRole("status")).toHaveText(/city not found/i)
+    await page.evaluate(() => {
+      document.documentElement.style.fontSize = "200%"
+    })
+    const field = panel.getByRole("textbox", { name: "City or place" })
+    const search = panel.getByRole("button", { name: "Search", exact: true })
+    const location = panel.getByRole("button", { name: "Use my location" })
+    await location.press("Enter")
+    await expect(panel.getByRole("alert")).toHaveText(/city not found/i)
+    await expect(notices.getByRole("status")).toHaveAttribute(
+      "aria-live",
+      "off",
+    )
+    await expect(notices.getByRole("alert")).toHaveText(
+      "Location access was denied. You can still search by city.",
+    )
+
+    await page.clock.pauseAt(await page.evaluate(() => Date.now() + 100))
+    for (const control of [field, search, location]) {
+      await control.evaluate((element) =>
+        element.scrollIntoView({ block: "center", behavior: "instant" }),
+      )
+      await expect(control).toBeInViewport({ ratio: 1 })
+      expect(
+        await control.evaluate((element) => {
+          const { x, y, width, height } = element.getBoundingClientRect()
+          return element.contains(
+            document.elementFromPoint(x + width / 2, y + height / 2),
+          )
+        }),
+      ).toBe(true)
+    }
+    await page.clock.resume()
+    await field.fill(LIVE_WEATHER_TEST_CITY)
+    await field.press("Enter")
+    await expect(
+      panel.getByRole("heading", { name: LIVE_WEATHER_TEST_CITY }),
+    ).toBeVisible()
+  })
 })
 
 test("keeps a city typed before hydration through the first submission", async ({
