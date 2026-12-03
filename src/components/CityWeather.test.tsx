@@ -48,9 +48,12 @@ describe("CityWeather", () => {
     const failedWeather = {
       status: "error",
       code: 503,
-      message: "service unavailable",
+      message:
+        "Weather service temporarily unavailable.  Please try again in a few minutes.",
     } satisfies WeatherResult
-    const errorMessage = "Error 503: Service Unavailable"
+    const errorMessage =
+      "Error 503: Weather Service Temporarily Unavailable. Please Try Again In A Few Minutes."
+    const noticeMessage = "Forecast unavailable"
     const renderResult = (weatherResult: WeatherResult | null) => (
       <>
         <WeatherNotices />
@@ -60,7 +63,7 @@ describe("CityWeather", () => {
     const view = render(renderResult(failedWeather))
 
     expect(screen.getByRole("alert")).toHaveTextContent(errorMessage)
-    expect(screen.getByRole("status")).toHaveTextContent(errorMessage)
+    expect(screen.getByRole("status")).toHaveTextContent(noticeMessage)
     expect(screen.getByRole("status")).toHaveAttribute("aria-live", "off")
     expect(screen.getAllByRole("alert")).toHaveLength(1)
 
@@ -74,7 +77,7 @@ describe("CityWeather", () => {
     expect(screen.getByRole("alert")).toHaveTextContent(errorMessage)
 
     view.rerender(renderResult({ ...failedWeather }))
-    expect(screen.getByRole("status")).toHaveTextContent(errorMessage)
+    expect(screen.getByRole("status")).toHaveTextContent(noticeMessage)
 
     view.rerender(renderResult(null))
     expect(screen.queryByText(errorMessage)).not.toBeInTheDocument()

@@ -8,6 +8,7 @@ import Temperature from "@/src/components/Temperature"
 import WeatherLocationDetails from "@/src/components/WeatherLocationDetails"
 import type { WeatherResult } from "@/src/types/weather"
 import { getCountryName } from "@/src/utils/country"
+import { CITY_NOT_FOUND_MESSAGE } from "@/src/utils/error"
 import { upperCaseFirstLetterOfEachWord } from "@/src/utils/text"
 import {
   convertKelvinToCelsius,
@@ -32,7 +33,11 @@ export default function CityWeather({
   useLayoutEffect(() => {
     if (weatherResult?.status !== "error") return
 
-    const toastId = toast.error(weatherErrorMessage, {
+    const noticeMessage =
+      weatherResult.message === CITY_NOT_FOUND_MESSAGE
+        ? weatherErrorMessage
+        : "Forecast unavailable"
+    const toastId = toast.error(noticeMessage, {
       id: `weather-error-${resultLocation}-${weatherErrorMessage}`,
       ariaProps: {
         role: "status",
