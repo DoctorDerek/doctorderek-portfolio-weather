@@ -1,5 +1,6 @@
-import { expect, test } from "@playwright/test"
+import { expect } from "@playwright/test"
 import type { Page } from "@playwright/test"
+import test from "./fixtures"
 
 const VERCEL_PREVIEW_TOOLBAR_STORAGE_ERROR =
   "TypeError: undefined is not an object (evaluating 'navigator.storage.persisted')"

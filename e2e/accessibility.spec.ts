@@ -1,4 +1,5 @@
-import { expect, test, type Locator } from "@playwright/test"
+import { expect, type Locator } from "@playwright/test"
+import test from "./fixtures"
 
 async function expectKeyboardVisibleFocus(control: Locator) {
   await expect(control).toBeFocused()

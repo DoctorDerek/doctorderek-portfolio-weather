@@ -1,5 +1,6 @@
-import { expect, test } from "@playwright/test"
+import { expect } from "@playwright/test"
 import type { Page } from "@playwright/test"
+import test from "./fixtures"
 
 const NARROW_VIEWPORT = { width: 320, height: 568 }
 const LIVE_WEATHER_TEST_CITY = "San Francisco"
