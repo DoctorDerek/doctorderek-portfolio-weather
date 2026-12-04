@@ -9,12 +9,11 @@ import type {
   WeatherLocation,
   WeatherResult,
 } from "@/src/types/weather"
-import { getErrorMessage } from "@/src/utils/error"
+import { CITY_NOT_FOUND_MESSAGE, getErrorMessage } from "@/src/utils/error"
 
 const OPEN_WEATHER_MAP_REQUEST_FAILED_MESSAGE = "Weather service request failed"
 const OPEN_WEATHER_MAP_INVALID_RESPONSE_MESSAGE =
   "Weather service returned invalid data"
-const CITY_NOT_FOUND_MESSAGE = "city not found"
 const CURRENT_LOCATION_FALLBACK_NAME = "Current location"
 const ISO_COUNTRY_CODE_PATTERN = /^[A-Z]{2}$/i
 

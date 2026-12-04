@@ -1,3 +1,5 @@
+export const CITY_NOT_FOUND_MESSAGE = "city not found"
+
 type ErrorWithMessage = {
   message: string
 }

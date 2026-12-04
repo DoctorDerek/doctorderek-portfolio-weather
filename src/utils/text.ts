@@ -1,7 +1,7 @@
 export function upperCaseFirstLetterOfEachWord(string?: string) {
   if (!string) return ""
-  return string
-    .split(" ")
-    .map((word) => word[0].toUpperCase() + word.slice(1))
-    .join(" ")
+  return string.replace(
+    /\S+/gu,
+    (word: string) => word[0].toUpperCase() + word.slice(1),
+  )
 }
