@@ -1,6 +1,6 @@
 import { defineConfig, devices } from "@playwright/test"
 
-const vercelTrustedOidcToken = process.env.PLAYWRIGHT_VERCEL_TRUSTED_OIDC_TOKEN
+const isProtectedPreview = process.env.PLAYWRIGHT_VERCEL_TRUSTED_OIDC === "true"
 
 export default defineConfig({
   testDir: "./e2e",
@@ -11,10 +11,7 @@ export default defineConfig({
   reporter: [["html"], ["json", { outputFile: "test-results/results.json" }]],
   use: {
     baseURL: process.env.PLAYWRIGHT_TEST_BASE_URL || "http://localhost:3000",
-    extraHTTPHeaders: vercelTrustedOidcToken
-      ? { "x-vercel-trusted-oidc-idp-token": vercelTrustedOidcToken }
-      : undefined,
-    trace: vercelTrustedOidcToken ? "off" : "on-first-retry",
+    trace: isProtectedPreview ? "off" : "on-first-retry",
   },
   projects: [
     {
