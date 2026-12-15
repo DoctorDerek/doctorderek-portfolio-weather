@@ -101,17 +101,27 @@ test.describe("short-phone search recovery", () => {
     const scrollTop = await scroller.evaluate((element) => element.scrollTop)
     for (const control of [field, search, location]) {
       await expect(control).toBeInViewport({ ratio: 1 })
-      const targetIsAvailable = await control.evaluate((element) => {
+      const missedTarget = await control.evaluate((element) => {
         const bounds = element.getBoundingClientRect()
-        const rightHandPoint = bounds.right - bounds.height / 2
-        return element.contains(
-          document.elementFromPoint(
-            rightHandPoint,
-            bounds.top + bounds.height / 2,
-          ),
-        )
+        const x = bounds.right - bounds.height / 2
+        const y = bounds.top + bounds.height / 2
+        const hit = document.elementFromPoint(x, y)
+        if (element.contains(hit)) return null
+
+        return {
+          control: element.getAttribute("data-testid"),
+          bounds: bounds.toJSON(),
+          point: { x, y },
+          hit: hit && {
+            tag: hit.localName,
+            id: hit.id,
+            owner: hit.closest("[data-testid]")?.getAttribute("data-testid"),
+            bounds: hit.getBoundingClientRect().toJSON(),
+            position: getComputedStyle(hit).position,
+          },
+        }
       })
-      expect(targetIsAvailable).toBe(true)
+      expect(missedTarget).toBeNull()
     }
     await field.tap()
     await field.fill(LIVE_WEATHER_TEST_CITY)
@@ -119,6 +129,65 @@ test.describe("short-phone search recovery", () => {
     expect(await scroller.evaluate((element) => element.scrollTop)).toBe(
       scrollTop,
     )
+  })
+
+  test("keeps enlarged recovery controls usable while a distinct location denial is announced", async ({
+    page,
+  }) => {
+    await page.emulateMedia({ reducedMotion: "reduce" })
+    await page.clock.install()
+    await page.addInitScript(() => {
+      navigator.geolocation.getCurrentPosition = (_success, onError) => {
+        onError?.({
+          code: 1,
+          message: "Permission denied",
+          PERMISSION_DENIED: 1,
+          POSITION_UNAVAILABLE: 2,
+          TIMEOUT: 3,
+        })
+      }
+    })
+    await page.goto(`/?city=${INVALID_LIVE_WEATHER_TEST_CITY}`)
+    const panel = page.getByTestId("weather-workspace")
+    const notices = page.locator("[data-weather-notices]")
+    await expect(notices.getByRole("status")).toHaveText(/city not found/i)
+    await page.evaluate(() => {
+      document.documentElement.style.fontSize = "200%"
+    })
+    const field = panel.getByRole("textbox", { name: "City or place" })
+    const search = panel.getByRole("button", { name: "Search", exact: true })
+    const location = panel.getByRole("button", { name: "Use my location" })
+    await location.press("Enter")
+    await expect(panel.getByRole("alert")).toHaveText(/city not found/i)
+    await expect(notices.getByRole("status")).toHaveAttribute(
+      "aria-live",
+      "off",
+    )
+    await expect(notices.getByRole("alert")).toHaveText(
+      "Location access was denied. You can still search by city.",
+    )
+
+    await page.clock.pauseAt(await page.evaluate(() => Date.now() + 100))
+    for (const control of [field, search, location]) {
+      await control.evaluate((element) =>
+        element.scrollIntoView({ block: "center", behavior: "instant" }),
+      )
+      await expect(control).toBeInViewport({ ratio: 1 })
+      expect(
+        await control.evaluate((element) => {
+          const { x, y, width, height } = element.getBoundingClientRect()
+          return element.contains(
+            document.elementFromPoint(x + width / 2, y + height / 2),
+          )
+        }),
+      ).toBe(true)
+    }
+    await page.clock.resume()
+    await field.fill(LIVE_WEATHER_TEST_CITY)
+    await field.press("Enter")
+    await expect(
+      panel.getByRole("heading", { name: LIVE_WEATHER_TEST_CITY }),
+    ).toBeVisible()
   })
 })
 

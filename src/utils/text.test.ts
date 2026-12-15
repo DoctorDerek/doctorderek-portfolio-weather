@@ -9,6 +9,12 @@ describe("upperCaseFirstLetterOfEachWord", () => {
     )
   })
 
+  it("preserves repeated spaces and line breaks in provider text", () => {
+    expect(
+      upperCaseFirstLetterOfEachWord("  API unavailable.  try\nagain.\t"),
+    ).toBe("  API Unavailable.  Try\nAgain.\t")
+  })
+
   it("returns empty display copy when no description is available", () => {
     expect(upperCaseFirstLetterOfEachWord()).toBe("")
     expect(upperCaseFirstLetterOfEachWord("")).toBe("")

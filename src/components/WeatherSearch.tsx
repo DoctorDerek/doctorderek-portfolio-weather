@@ -168,12 +168,12 @@ export default function WeatherSearch({
       data-forecast-ready={
         displayedWeather?.weatherResult?.status === "success" || undefined
       }
-      className="forecast-fit:pt-23 forecast-fit:pb-3 relative z-10 flex min-h-full items-center justify-center px-4 pt-24 pb-4 sm:px-6 sm:py-20 lg:min-h-svh"
+      className="forecast-fit:pt-23 forecast-fit:pb-3 relative z-10 flex min-h-full items-center justify-center px-[min(--spacing(4),5vw)] pt-24 pb-4 sm:px-6 sm:py-20 lg:min-h-svh"
     >
       <section
         aria-labelledby="weather-workspace-title"
         data-testid="weather-workspace"
-        className="forecast-fit:p-3 flex w-full max-w-xl min-w-0 flex-col gap-3 rounded-[2rem] border border-white/60 bg-white/70 p-5 wrap-anywhere shadow-2xl ring-1 shadow-slate-900/20 ring-black/5 backdrop-blur-xl sm:p-8 dark:border-white/15 dark:bg-slate-950/70 dark:shadow-black/50 dark:ring-white/5"
+        className="forecast-fit:p-[min(--spacing(3),3.75vw)] flex w-full max-w-xl min-w-0 flex-col gap-3 rounded-[2rem] border border-white/60 bg-white/70 p-[min(--spacing(5),4vw)] wrap-anywhere shadow-2xl ring-1 shadow-slate-900/20 ring-black/5 backdrop-blur-xl sm:p-8 dark:border-white/15 dark:bg-slate-950/70 dark:shadow-black/50 dark:ring-white/5"
       >
         <header className="order-first text-center">
           <h1

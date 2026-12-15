@@ -7,7 +7,7 @@ export default function WeatherNotices() {
   return (
     <div
       data-weather-notices=""
-      className="pointer-events-none relative z-20 flex flex-col items-center gap-2 pr-[max(--spacing(4),env(safe-area-inset-right))] pb-[max(--spacing(3),env(safe-area-inset-bottom))] pl-[max(--spacing(4),env(safe-area-inset-left))] empty:hidden lg:fixed lg:inset-x-0 lg:top-[max(--spacing(4),env(safe-area-inset-top))] lg:pb-0"
+      className="pointer-events-none relative z-20 flex flex-col items-center gap-2 pr-[max(--spacing(4),env(safe-area-inset-right))] pb-[max(--spacing(3),env(safe-area-inset-bottom))] pl-[max(--spacing(4),env(safe-area-inset-left))] [--spacing:min(0.25rem,1.25vw)] empty:hidden lg:fixed lg:inset-x-0 lg:top-[max(--spacing(4),env(safe-area-inset-top))] lg:pb-0"
     >
       {toasts.map((notice) => (
         <div

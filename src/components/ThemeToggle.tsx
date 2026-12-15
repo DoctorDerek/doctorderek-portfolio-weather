@@ -15,7 +15,7 @@ export default function ThemeToggle({
         isDarkTheme ? "Switch to light theme" : "Switch to dark theme"
       }
       data-testid="theme-toggle"
-      className="group/theme fixed top-[max(1rem,env(safe-area-inset-top))] right-[max(1rem,env(safe-area-inset-right))] z-20 inline-flex cursor-pointer rounded-full border-0 bg-transparent p-0 text-gray-900"
+      className="group/theme absolute top-[max(1rem,env(safe-area-inset-top))] right-[max(1rem,env(safe-area-inset-right))] z-20 inline-flex cursor-pointer rounded-full border-0 bg-transparent p-0 text-gray-900 lg:fixed"
       onClick={onToggle}
     >
       <ThemeToggleArtwork />

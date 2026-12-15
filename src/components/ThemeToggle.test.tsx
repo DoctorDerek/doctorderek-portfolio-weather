@@ -16,7 +16,8 @@ describe("ThemeToggle", () => {
 
     expect(themeToggle).toHaveAttribute("aria-pressed", "false")
     expect(themeToggle).toHaveClass(
-      "fixed",
+      "absolute",
+      "lg:fixed",
       "top-[max(1rem,env(safe-area-inset-top))]",
       "right-[max(1rem,env(safe-area-inset-right))]",
     )

@@ -53,12 +53,12 @@ describe("ToggleDarkMode", () => {
     expect(themeState.setTheme).toHaveBeenCalledWith("light")
   })
 
-  it("preserves the fixed top-right placement", () => {
+  it("anchors the toggle to the mobile workspace and desktop viewport", () => {
     render(<ToggleDarkMode />)
 
     expect(
       screen.getByRole("button", { name: "Switch to dark theme" }),
-    ).toHaveClass("fixed")
+    ).toHaveClass("absolute", "lg:fixed")
   })
 
   it("falls back to resolved system theme when theme mode is system", async () => {

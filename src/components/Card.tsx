@@ -20,7 +20,7 @@ export default function Card({
       aria-live={ariaLive}
       aria-atomic={ariaLive ? true : undefined}
     >
-      <div className="forecast-fit:grid forecast-fit:grid-cols-[auto_minmax(0,1fr)] forecast-fit:justify-items-center forecast-fit:gap-x-2 forecast-fit:p-3 flex w-full flex-col items-center justify-center rounded-2xl border border-white/70 bg-white/65 p-5 text-slate-600 shadow-lg shadow-slate-900/10 backdrop-blur-md dark:border-white/10 dark:bg-slate-900/70 dark:text-slate-300 dark:shadow-black/25">
+      <div className="forecast-fit:grid forecast-fit:grid-cols-[auto_minmax(0,1fr)] forecast-fit:justify-items-center forecast-fit:gap-x-2 forecast-fit:p-[min(--spacing(3),3.75vw)] flex w-full flex-col items-center justify-center rounded-2xl border border-white/70 bg-white/65 p-[min(--spacing(5),4vw)] text-slate-600 shadow-lg shadow-slate-900/10 backdrop-blur-md dark:border-white/10 dark:bg-slate-900/70 dark:text-slate-300 dark:shadow-black/25">
         <h2
           className={classNames(
             useSmallFont ? "text-xl" : "text-2xl",
