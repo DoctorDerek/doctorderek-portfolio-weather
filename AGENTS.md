@@ -12,7 +12,7 @@ You must mathematically optimize your code generation for the following three pr
 
 ## 2. THE 5-STEP FORGE PROTOCOL
 
-You must mentally and explicitly process every task through this sequence to prevent hallucination and over-engineering:
+Before planning and after compaction or a model change, read this guide, applicable nested instructions, the current Constitution and the task record in full. Run every Forge step. For portfolio work, get Mapachito’s explicit approval of the complete diff before editing, including corrections. Visual or interaction changes also require separate design approval.
 
 - **Step 0: 0LIST (Audit & Impact).** Audit the codebase for Canonical Ownership (do not duplicate existing logic) and Anti-Monolith rules (do not bloat files). Identify the exact files you will touch. At intake, verify the assigned numbers, names and requirements of all current coding pillars against the Core/Coding Constitution. Identify all projects sharing the requirement, their existing implementations, real callers, differences and reuse opportunities.
 - **Step 1: 1PLAN (The Blueprint).** Plan the change using MQA and the complete current Core/Coding Constitution. Choose the best-supported reuse path, justify material differences and derive common verification criteria from the governing requirements.
@@ -35,8 +35,8 @@ You must mentally and explicitly process every task through this sequence to pre
   - `docs(scope):` Documentation updates (e.g., updating READMEs).
   - `test(scope):` Adding or refactoring tests (no production code change).
 - **The Human-in-the-Loop Handoff:** You are forbidden from pulling or merging locally.
-  1.  _Your Role:_ Write code locally, make atomic semantic commits, and ALWAYS finish the task by running `pnpm lint` and `pnpm format` (committing any resulting fixes as `refactor(linting): _` and `style(formatting): _`). Then, publish the approved task branch with `git push` and open the PR via the GitHub MCP.
-  2.  _Mapachito’s Role:_ Mapachito handles all `git pull` operations via GitHub Desktop, and manually reviews/merges PRs on the GitHub GUI. You must wait for this loop to close before advancing.
+  1.  _Your Role:_ Write code locally, make atomic semantic commits, and ALWAYS finish the task by running `pnpm lint` and `pnpm format` (committing only approved fixes as `refactor(linting): _` and `style(formatting): _`). Then, publish the approved task branch with `git push` and open the PR via the GitHub MCP. Open PRs ready for review unless Mapachito requests a draft.
+  2.  _Mapachito’s Role:_ Mapachito handles all `git pull` operations via GitHub Desktop, and manually reviews/merges PRs on the GitHub GUI. Wait for review and merge before another PR unless Mapachito explicitly authorizes a portfolio batch of approved diffs.
 
 ## 4. TOOLING & PACKAGE MASTERY
 
